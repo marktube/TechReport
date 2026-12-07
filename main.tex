@@ -1,0 +1,130 @@
+% !TEX program = xelatex
+% 科技报告示例文档 —— 与 techreport.cls 放在同一目录下编译
+% Overleaf：上传 techreport.cls + main.tex，Menu → Compiler 选 XeLaTeX
+\documentclass{techreport}
+
+% ---------- 封面信息 ----------
+\title{基于深度学习的金融市场时序数据分析方法研究}
+\subtitle{副题名示例：以沪深 300 指数为例}
+\volumeno{第 1 卷}
+\englishtitle{Research on Time Series Analysis of Financial Markets\\Based on Deep Learning}
+\englishsubtitle{Volume 1: A Case Study of the CSI 300 Index}
+\reportno{报告编号：KJBG-2026-001}
+\author{刘彦超}
+\institution{中国科学院数学与系统科学研究院}
+\funding{国家自然科学基金资助项目（项目编号：XXXXXX）}
+\date{2026 年 12 月}
+
+\begin{document}
+
+% ---------- 封面 ----------
+\maketitle
+
+% ---------- 前置部分 ----------
+\frontmatter
+
+\begin{abstract}
+本文研究了基于深度学习的金融市场时序数据分析方法。针对金融时间序列非平稳、噪声大、长程依赖显著的特点，提出了融合多尺度特征提取与注意力机制的预测模型，并在沪深 300 指数的实证中进行了验证。实验结果表明，所提方法在预测精度与稳定性上均优于传统统计模型与基准深度学习模型。
+
+本摘要页标题为三号黑体，正文为五号宋体，关键词中的“关键词”三字为五号黑体。
+\keywords{金融时序；深度学习；注意力机制；沪深 300}
+\end{abstract}
+
+\begin{englishabstract}
+This report investigates deep-learning methods for time series analysis of financial markets. A model combining multi-scale feature extraction with attention mechanisms is proposed for non-stationary, noisy financial series with long-range dependence, and validated on the CSI 300 Index. Experimental results show that the proposed method outperforms traditional statistical models and baseline deep-learning models in both accuracy and stability.
+\englishkeywords{financial time series; deep learning; attention mechanism; CSI 300}
+\end{englishabstract}
+
+\begin{preface}
+本报告是在国家自然科学基金资助下完成的阶段性成果。研究过程中得到了课题组同事的帮助，在此一并致谢。
+
+序言标题为三号黑体，内容为五号宋体。
+\end{preface}
+
+\begin{acknowledgement}
+感谢导师在选题与方法上的悉心指导，感谢课题组同仁在数据整理与实验复现中的帮助。
+\end{acknowledgement}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\begin{symbols}
+  \item[$x_t$] $t$ 时刻的观测值
+  \item[$y_t$] $t$ 时刻的预测目标
+  \item[RMSE] 均方根误差（Root Mean Square Error）
+  \item[LSTM] 长短期记忆网络（Long Short-Term Memory）
+\end{symbols}
+
+% ---------- 主体部分 ----------
+\mainmatter
+
+\chapter{引言}
+本章为引言。章、节的编号和标题为五号黑体，正文内容为五号宋体。金融时间序列分析是金融工程与计量经济学的重要研究方向\cite{lihang2012}\footnote{脚注即注释，为小五宋体。}。
+
+\section{研究背景}
+研究背景的内容。近年来，深度学习方法在时序预测中取得显著进展。
+
+\section{研究内容与结构}
+本文结构安排如下：第 2 章介绍数据与方法，第 3 章给出实证结果，第 4 章总结全文。
+
+\chapter{数据与方法}
+\section{数据来源}
+实验数据为沪深 300 指数日度收盘价，样本区间为 2018 年 1 月至 2025 年 12 月。
+
+\section{模型结构}
+模型结构如图 \ref{fig:model} 所示，评价指标如表 \ref{tab:metrics} 所示。时序建模可采用长短期记忆网络等方法\cite{hochreiter1997}，注意力机制也是常用的建模思路\cite{vaswani2017}。相关经典文献见\cite{hochreiter1997,vaswani2017,bishop2006}。
+
+\begin{figure}[htbp]
+  \centering
+  % 无图片文件时用方框占位；有图时把下面两行换成 \includegraphics
+  \fbox{\parbox[c][4cm][c]{8cm}{\centering 模型结构示意图（占位）}}
+  \caption{模型结构图}
+  \label{fig:model}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{评价指标说明}
+  \label{tab:metrics}
+  \begin{tabular}{lll}
+    \toprule
+    指标 & 含义 & 取值范围 \\
+    \midrule
+    RMSE & 均方根误差 & $[0, +\infty)$ \\
+    MAE & 平均绝对误差 & $[0, +\infty)$ \\
+    $R^2$ & 决定系数 & $(-\infty, 1]$ \\
+    \bottomrule
+  \end{tabular}
+  \tablenote{表文为小五宋体；表注同样为小五宋体。}
+\end{table}
+
+图、表编号和标题为五号黑体，表文为小五宋体。
+
+\chapter{实证结果}
+\section{预测精度比较}
+所提方法在测试集上的 RMSE 较基准模型降低约 12\%。
+
+\section{稳健性检验}
+在不同样本区间与超参数设定下，结论保持稳健。
+
+\chapter{结论和建议}
+本文提出的方法有效提升了金融时序预测精度。建议后续工作从多市场联合建模与可解释性两个方向展开。
+
+% ---------- 参考文献（GB/T 7714-2015 顺序编码制） ----------
+% 标题五号黑体，内容五号宋体；文献库见 refs.bib，正文中用 \cite{key} 引用
+\bibliographystyle{gbt7714-numerical}
+\bibliography{refs}
+
+% ---------- 后置部分 ----------
+\backmatter
+\appendix
+\chapter{数据预处理细节}
+附录编号、标题为五号黑体，附录内容为五号宋体。缺失值采用前向填充，异常值采用 3$\sigma$ 准则剔除。
+
+\chapter{超参数设置}
+学习率为 0.001，批量大小为 64，训练轮数为 200。
+
+\printindex
+
+\end{document}
